@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: whatsapp_cargo_bot
+    restart: unless-stopped
+    volumes:
+      # Прокидываем папки, чтобы данные не исчезли при перезапуске контейнера
+      - ./data:/app/data
+      - ./models:/app/models
+      # Прокидываем конфиг, чтобы его можно было менять без пересборки образа
+      - ./config:/app/config
+      - .env:/app/.env
+    environment:
+      - TZ=Asia/Almaty

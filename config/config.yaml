@@ -1,0 +1,50 @@
+bot:
+  # Можно оставить пустым и указать WHATSAPP_GROUP_ID в .env
+  groupId: ""
+  # Список номеров администраторов для защиты команды /delete.
+  # Формат: "77011234567@c.us". Если пусто, удалять могут все.
+  admins:
+  - "77752327005@c.us"
+  sessionName: "cargo-bot-session"
+  printGroupsOnReady: true
+  ignoreOwnMessages: true
+
+whatsapp:
+  puppeteer:
+    headless: true
+    args:
+      - "--no-sandbox"
+      - "--disable-setuid-sandbox"
+      - "--disable-dev-shm-usage"
+
+report:
+  schedule: "0 18 * * *"
+  timezone: "Asia/Almaty"
+  defaultLanguage: "ru"
+  askAfterReport: true
+  # Сохранять отправленные отчёты в БД
+  saveToDb: true
+  # Показывать источник записи (📝 текст / 🎙️ голос) в каждой строке отчёта
+  includeSource: true
+  # Группировать итоговую статистику по товарам
+  groupByItem: true
+
+database:
+  path: "data/cargo.db"
+
+stt:
+  provider: "faster-whisper"
+  autoDetectLanguage: true
+  pythonPath: "python"
+  scriptPath: "scripts/transcribe_whisper.py"
+  minConfidence: 0.10
+  minTextLength: 2
+  modelSize: "large-v3"
+
+audio:
+  dir: "data/audio"
+  wavDir: "data/audio/wav"
+
+logging:
+  dir: "data/logs"
+  level: "info"
